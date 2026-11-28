@@ -2,12 +2,12 @@
   {
     "id": 1,
     "nome": "Varinha Cinética Creeper (Minecraft)",
-    "preco": "R$ 24,99",
+    "preco": "R$ 29,99",
     "categoria": "fidgets",
     "descricao": "Fidget toy cinético do Minecraft: a cabeça do Creeper gira suavemente descendo pela haste espiral. Divertido e antiestresse!",
     "imagem": "./assets/img/produtos/item12.jpg",
-    "disponivel": true,
     "destaque": true,
+    "disponivel": true,
     "somente_encomenda": false,
     "estoque": 2
   },
@@ -18,8 +18,8 @@
     "categoria": "decoracao",
     "descricao": "Luminária natalina 3D que abre para colocar vela de LED (inclusa). Sem fogo, sem sujeira e 100% segura para encantar sua decoração.",
     "imagem": "./assets/img/produtos/item13.jpg",
-    "disponivel": true,
     "destaque": true,
+    "disponivel": true,
     "somente_encomenda": false,
     "estoque": 1
   },
@@ -30,8 +30,8 @@
     "categoria": "decoracao",
     "descricao": "Cenário natalino com Papai Noel e rena se aquecendo na lareira. Acompanha vela de LED segura sem fogo. Pronto para usar!",
     "imagem": "./assets/img/produtos/item14.jpg",
-    "disponivel": true,
     "destaque": true,
+    "disponivel": true,
     "somente_encomenda": false,
     "estoque": 1
   },
@@ -42,8 +42,8 @@
     "categoria": "geek",
     "descricao": "Sabre de luz retrátil impresso em 3D com lâmina expansível suave e empunhadura ultra detalhada com detalhes mecânicos.",
     "imagem": "./assets/img/produtos/item15.jpg",
-    "disponivel": true,
     "destaque": true,
+    "disponivel": true,
     "somente_encomenda": false,
     "estoque": 1
   },
@@ -54,10 +54,6 @@
     "categoria": "setup",
     "descricao": "Mini cooler porta-latas estilizado Monster Energy. Acompanha canudo de metal e chaveiro abridor de latas exclusivo.",
     "imagem": "./assets/img/produtos/item16.jpg",
-    "disponivel": true,
-    "destaque": true,
-    "somente_encomenda": false,
-    "estoque": 2,
     "cores": [
       {
         "nome": "Azul Ciano e Amarelo",
@@ -69,7 +65,11 @@
         "hex": "#ffffff",
         "imagem": "./assets/img/produtos/1794847551516.jpg"
       }
-    ]
+    ],
+    "destaque": true,
+    "disponivel": true,
+    "somente_encomenda": false,
+    "estoque": 2
   },
   {
     "id": 6,
@@ -78,8 +78,8 @@
     "categoria": "colecionaveis",
     "descricao": "Colecionável detalhado do vilão Ghostface em pose icônica com faca empunhada e manto esculpido com drapeado realista.",
     "imagem": "./assets/img/produtos/item17.jpg",
-    "disponivel": true,
     "destaque": true,
+    "disponivel": true,
     "somente_encomenda": false,
     "estoque": 1
   }
