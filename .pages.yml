@@ -237,3 +237,156 @@ content:
         type: number
         default: 0
         description: "Quantidade de peças já impressas prontas para envio imediato. Se for 1 ou mais, o site ativa o selo de urgência '⚡ Pronta Entrega'. Deixe 0 se a peça for apenas sob encomenda."
+
+  - name: calculadora_config
+    label: "🧮 Calculadora 3D (Padrões & Preços)"
+    type: file
+    path: calculadora_config.json
+    format: json
+    fields:
+      - name: filamentos
+        label: "🧵 Filamentos (Preços por Kg)"
+        type: object
+        list:
+          min: 1
+          collapsible:
+            collapsed: false
+            summary: "{nome} — R$ {preco_kg}/kg"
+        description: "Edite os preços de PLA, PETG, Silk, ABS ou clique em '+ Adicionar' para criar novos filamentos que aparecem automaticamente na calculadora."
+        fields:
+          - name: nome
+            label: "Nome no Botão"
+            type: string
+            required: true
+            description: "Ex: PLA Padrão, PETG, PLA Matte, Silk, Resina"
+          - name: preco_kg
+            label: "Preço do Rolo de 1 Kg (R$)"
+            type: string
+            required: true
+            default: "80,00"
+            description: "Digite apenas o valor (ex: 80 ou 89,90)."
+          - name: subtitulo
+            label: "Descrição Completa (Opcional)"
+            type: string
+            description: "Ex: PETG Resistente ou Filamento Tricolor."
+          - name: id
+            label: "Código Identificador (Opcional)"
+            type: string
+            description: "Pode deixar vazio em novos itens; o site gera automaticamente."
+          - name: ativo
+            label: "Ativo na Calculadora"
+            type: boolean
+            default: true
+
+      - name: insumos
+        label: "📦 Insumos, Cola, Argolas & Acabamentos (por unidade)"
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: "{nome} — R$ {custo}"
+        description: "Altere os custos padrão de caixa, tinta, argola, ímãs, cola ou adicione novos itens ao checklist da calculadora."
+        fields:
+          - name: nome
+            label: "Nome do Insumo"
+            type: string
+            required: true
+            description: "Ex: Cola Instantânea, Argola de Chaveiro, Caixa + Bolha"
+          - name: custo
+            label: "Custo por Unidade (R$)"
+            type: string
+            required: true
+            default: "1,00"
+            description: "Digite apenas o valor (ex: 0,80 ou 2,50)."
+          - name: id
+            label: "Código Identificador (Opcional)"
+            type: string
+            description: "Pode deixar vazio em novos itens."
+          - name: ativo_por_padrao
+            label: "Já vir marcado por padrão?"
+            type: boolean
+            default: false
+
+      - name: maquina
+        label: "⚡ Máquina, Energia & Depreciação"
+        type: object
+        fields:
+          - name: potencia_padrao_w
+            label: "Potência Padrão em Uso (Watts)"
+            type: number
+            default: 220
+            description: "Consumo médio da impressora (ex: 140 para PLA, 220 para Multicor + Secador)."
+          - name: tarifa_kwh
+            label: "Tarifa Energia Padrão (R$/kWh c/ impostos)"
+            type: string
+            default: "1,11"
+            description: "Valor do kWh com impostos (ex: 1,11)."
+          - name: tarifa_kwh_base
+            label: "Tarifa Energia Base (Botão Atalho R$/kWh)"
+            type: string
+            default: "0,84"
+          - name: valor_impressora
+            label: "Valor de Compra da Impressora (R$)"
+            type: string
+            default: "3339,00"
+          - name: vida_util_horas
+            label: "Vida Útil para Depreciação (Horas)"
+            type: number
+            default: 5000
+          - name: manutencao_hora
+            label: "Reserva de Manutenção (R$/hora)"
+            type: string
+            default: "0,25"
+          - name: taxa_fixa_hora
+            label: "Taxa Fixa Simplificada (R$/hora)"
+            type: string
+            default: "0,85"
+
+      - name: padroes_calculo
+        label: "💰 Padrões de Falha, Mão de Obra, Lucro & Taxas"
+        type: object
+        fields:
+          - name: taxa_falha_pct
+            label: "Taxa de Segurança p/ Falhas (%)"
+            type: number
+            default: 10
+          - name: hora_manual
+            label: "Valor Padrão da Hora Manual (R$/h)"
+            type: string
+            default: "25,00"
+          - name: markup_padrao
+            label: "Markup Padrão Inicial (ex: 3,0)"
+            type: string
+            default: "3,0"
+          - name: meta_lucro_hora
+            label: "Meta Padrão de Lucro por Hora (R$/h)"
+            type: string
+            default: "20,00"
+          - name: margem_liquida_pct
+            label: "Margem Líquida Padrão (%)"
+            type: number
+            default: 50
+          - name: taxa_cartao_padrao_pct
+            label: "Taxa Cartão / Link Padrão (%)"
+            type: string
+            default: "4,99"
+          - name: taxa_shopee_pct
+            label: "Comissão Shopee (%)"
+            type: string
+            default: "20"
+          - name: taxa_shopee_fixa
+            label: "Taxa Fixa Shopee por Venda (R$)"
+            type: string
+            default: "4,00"
+          - name: taxa_ml_pct
+            label: "Comissão Mercado Livre (%)"
+            type: string
+            default: "16,5"
+          - name: taxa_ml_fixa
+            label: "Taxa Fixa Mercado Livre (R$)"
+            type: string
+            default: "6,00"
+          - name: imposto_nf_pct
+            label: "Imposto / Nota Fiscal Padrão (%)"
+            type: string
+            default: "0"

@@ -1,0 +1,86 @@
+{
+  "filamentos": [
+    {
+      "id": "pla",
+      "nome": "PLA Padrão",
+      "subtitulo": "PLA Padrão",
+      "preco_kg": "80,00",
+      "ativo": true
+    },
+    {
+      "id": "petg",
+      "nome": "PETG",
+      "subtitulo": "PETG Resistente",
+      "preco_kg": "85,00",
+      "ativo": true
+    },
+    {
+      "id": "silk",
+      "nome": "PLA Silk / Duo",
+      "subtitulo": "PLA Silk / Multicor",
+      "preco_kg": "110,00",
+      "ativo": true
+    },
+    {
+      "id": "abs",
+      "nome": "ABS / TPU",
+      "subtitulo": "ABS / ASA / TPU",
+      "preco_kg": "95,00",
+      "ativo": true
+    }
+  ],
+  "insumos": [
+    {
+      "id": "box",
+      "nome": "Caixa + Plástico Bolha",
+      "custo": "2,50",
+      "ativo_por_padrao": false
+    },
+    {
+      "id": "paint",
+      "nome": "Primer / Tinta / Verniz",
+      "custo": "3,50",
+      "ativo_por_padrao": false
+    },
+    {
+      "id": "keyring",
+      "nome": "Argola de Chaveiro / Corrente",
+      "custo": "0,80",
+      "ativo_por_padrao": false
+    },
+    {
+      "id": "magnets",
+      "nome": "Ímãs de Neodímio",
+      "custo": "1,80",
+      "ativo_por_padrao": false
+    },
+    {
+      "id": "glue",
+      "nome": "Cola Instantânea / Adesivo",
+      "custo": "0,60",
+      "ativo_por_padrao": false
+    }
+  ],
+  "maquina": {
+    "potencia_padrao_w": 220,
+    "tarifa_kwh": "1,11",
+    "tarifa_kwh_base": "0,84",
+    "valor_impressora": "3339,00",
+    "vida_util_horas": 5000,
+    "manutencao_hora": "0,25",
+    "taxa_fixa_hora": "0,85"
+  },
+  "padroes_calculo": {
+    "taxa_falha_pct": 10,
+    "hora_manual": "25,00",
+    "markup_padrao": "3,0",
+    "meta_lucro_hora": "20,00",
+    "margem_liquida_pct": 50,
+    "taxa_cartao_padrao_pct": "4,99",
+    "taxa_shopee_pct": "20",
+    "taxa_shopee_fixa": "4,00",
+    "taxa_ml_pct": "16,5",
+    "taxa_ml_fixa": "6,00",
+    "imposto_nf_pct": "0"
+  }
+}
