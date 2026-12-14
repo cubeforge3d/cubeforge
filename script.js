@@ -278,6 +278,8 @@ window.changeProductCardColor = function(productId, colorIdx, dotBtn, event) {
       stage.innerHTML = renderCardMediaElement(color.imagem, item.title);
       triggerStageEnterAnim(stage);
     }
+    const priceEl = card.querySelector(".product-price-badge, .card-price-pill");
+    if (priceEl) priceEl.textContent = color.preco || item.price;
     const pillEl = document.getElementById(`card-media-pill-${productId}`);
     if (pillEl) {
       const mediaList = buildProductMediaList(item, color);
@@ -378,13 +380,15 @@ window.selectModalColor = function(productId, colorIdx) {
     }
     goToModalMedia(0);
 
+    const modalPriceEl = modal.querySelector(".modal-price-tag");
+    if (modalPriceEl) modalPriceEl.textContent = color.preco || item.price;
     // Atualiza botão de pedido direto no WhatsApp com a cor selecionada
     const zapBtn = modal.querySelector(".modal-direct-btn");
     if (zapBtn) {
       const isOrderOnly = Boolean(item.somente_encomenda);
       const quoteMsg = isOrderOnly
-        ? `Olá! Vi o produto sob encomenda "${item.title} (Cor: ${color.nome})" (${item.price}) no site da Cube Forge e gostaria de encomendar! Poderia me passar prazos e detalhes?`
-        : `Olá! Gostaria de pedir "${item.title} (Cor: ${color.nome})" (${item.price}) que vi no site da Cube Forge!`;
+        ? `Olá! Vi o produto sob encomenda "${item.title} (${color.nome})" (${color.preco || item.price}) no site da Cube Forge e gostaria de encomendar! Poderia me passar prazos e detalhes?`
+        : `Olá! Gostaria de pedir "${item.title} (${color.nome})" (${color.preco || item.price}) que vi no site da Cube Forge!`;
       zapBtn.href = createWhatsappUrl(SITE_CONFIG.whatsappNumber, quoteMsg);
     }
   }
@@ -867,7 +871,8 @@ function normalizeProduct(raw, index) {
         const rawHex = (c.hex_personalizado || c.hex || c.cor || "").toString().trim();
         const hex = inferColorHex(nome, rawHex);
         const img = normalizeMediaPath(c.imagem || c.image || c.midia || "") || image;
-        return { nome, hex, imagem: img };
+        const rawPreco = c.preco !== undefined ? c.preco : (c.price !== undefined ? c.price : null);
+        return { nome, hex, imagem: img, preco: rawPreco !== null ? formatProductPrice(rawPreco) : null, numericPrice: rawPreco !== null ? parseItemPrice(rawPreco) : null };
       });
     }
     return [];
@@ -1988,7 +1993,7 @@ function renderCatalog(filterCategory = "all") {
       const activeColor = window.__cardSelectedColor[item.id] || item.cores[0];
       colorsBarHtml = `
         <div class="card-colors-row" onclick="event.stopPropagation();">
-          <span class="card-colors-label"><i class="fa-solid fa-palette"></i> ${item.cores.length} cores:</span>
+          <span class="card-colors-label"><i class="fa-solid fa-palette"></i> ${item.cores.length} ${item.cores.some(c => c.preco) ? "opções" : "cores"}:</span>
           <div class="card-colors-dots" role="radiogroup" aria-label="Cores do produto ${item.title}">
             ${item.cores.map((c, cIdx) => `
               <button type="button" 
@@ -2484,10 +2489,11 @@ window.openProductModal = function(productId, defaultColorIndex = null, defaultM
   window.__modalMediaIndex = startMediaIdx;
 
   // Mensagem customizada para a peça com nome, cor e preço
-  const colorText = initialColor ? ` (Cor: ${initialColor.nome})` : "";
+  const colorText = initialColor ? ` (${initialColor.nome})` : "";
+  const initialPrice = (initialColor && initialColor.preco) ? initialColor.preco : item.price;
   const quoteMsg = SITE_CONFIG.catalogWhatsappMsg
     .replace("{item}", item.title + colorText)
-    .replace("{price}", item.price);
+    .replace("{price}", initialPrice);
   const whatsappUrl = createWhatsappUrl(SITE_CONFIG.whatsappNumber, quoteMsg);
 
   // Mídia exibida no palco (foto, GIF ou vídeo)
@@ -2590,7 +2596,7 @@ window.openProductModal = function(productId, defaultColorIndex = null, defaultM
     colorSelectorHtml = `
       <div class="modal-color-picker-box">
         <div class="modal-color-picker-header">
-          <span class="color-picker-title"><i class="fa-solid fa-palette"></i> Escolha a Cor:</span>
+          <span class="color-picker-title"><i class="fa-solid fa-palette"></i> ${item.cores.some(c => c.preco) ? "Escolha a Opção:" : "Escolha a Cor:"}</span>
           <span class="color-picker-name" id="modal-active-color-name">${initialColor.nome}</span>
         </div>
         <div class="modal-color-swatches" role="radiogroup" aria-label="Selecione a cor do produto">
@@ -2618,7 +2624,7 @@ window.openProductModal = function(productId, defaultColorIndex = null, defaultM
 
   let modalActionsHtml = "";
   if (isOrderOnly) {
-    const orderMsg = `Olá! Vi o produto sob encomenda "${item.title}${colorText}" (${item.price}) no site da Cube Forge e gostaria de encomendar! Poderia me passar prazos e opções de personalização?`;
+    const orderMsg = `Olá! Vi o produto sob encomenda "${item.title}${colorText}" (${initialPrice}) no site da Cube Forge e gostaria de encomendar! Poderia me passar prazos e opções de personalização?`;
     const orderZapUrl = createWhatsappUrl(SITE_CONFIG.whatsappNumber, orderMsg);
     modalActionsHtml = `
       <a href="${orderZapUrl}" class="modal-direct-btn modal-encomenda-main-btn" target="_blank" rel="noopener noreferrer">
@@ -2652,7 +2658,7 @@ window.openProductModal = function(productId, defaultColorIndex = null, defaultM
     <div class="modal-inner-content">
       <div class="modal-header-row">
         <h3 class="modal-title">${item.title}</h3>
-        <span class="modal-price-tag">${item.price}</span>
+        <span class="modal-price-tag">${initialPrice}</span>
       </div>
       <p class="modal-desc">${item.desc}</p>
       
@@ -3197,8 +3203,8 @@ window.addToCart = function(productId, quantity = 1, triggerBtn = null, chosenCo
       id: product.id,
       cartItemId: `${product.id}_${colorName ? encodeURIComponent(colorName) : 'default'}`,
       title: product.title,
-      price: product.price,
-      numericPrice: parseItemPrice(product.price),
+      price: (selectedColor && selectedColor.preco) ? selectedColor.preco : product.price,
+      numericPrice: (selectedColor && selectedColor.numericPrice) ? selectedColor.numericPrice : parseItemPrice(product.price),
       image: (selectedColor && selectedColor.imagem) ? selectedColor.imagem : product.image,
       icon: product.icon,
       categoryName: product.categoryName,
