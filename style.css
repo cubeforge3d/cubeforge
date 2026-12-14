@@ -9133,3 +9133,18 @@ body.online-checkout-disabled .product-actions-group {
     max-height: 46vh;
   }
 }
+
+/* Produto em tela cheia (link direto e toque no card) */
+#product-modal.modal-overlay { padding: 0; align-items: stretch; background: rgba(5,8,15,0.97); }
+#product-modal .modal-content {
+  max-width: 760px; width: 100%; height: 100dvh; max-height: 100dvh;
+  border-radius: 0; border: none; margin: 0 auto;
+}
+#product-modal .modal-image-area { aspect-ratio: 3 / 4; max-height: min(62dvh, 640px); }
+#product-modal .modal-close { position: fixed; top: 14px; right: max(14px, calc(50vw - 366px)); width: 44px; height: 44px; z-index: 20; }
+#product-modal .modal-inner-content { padding: 24px 22px 40px; }
+@media (max-width: 640px) {
+  #product-modal .modal-content { max-width: none; }
+  #product-modal .modal-image-area { max-height: 58dvh; }
+  #product-modal .modal-close { right: 14px; }
+}
