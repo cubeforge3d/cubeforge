@@ -180,12 +180,12 @@
       {
         "nome": "Blush Style",
         "hex": "#f9a8d4",
-        "imagem": "./assets/img/produtos/copo-blush-dark.jpg"
+        "imagem": "./assets/img/produtos/copo-blush-rosa.jpg"
       },
       {
         "nome": "Dark Energy",
         "hex": "#111111",
-        "imagem": "./assets/img/produtos/copo-blush-dark.jpg"
+        "imagem": "./assets/img/produtos/copo-dark-preto.jpg"
       }
     ],
     "destaque": false,
