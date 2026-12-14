@@ -1,5 +1,41 @@
 [
   {
+    "id": 14,
+    "nome": "Presépio Iluminado com Vela de LED",
+    "preco": "R$ 69,99",
+    "categoria": "iluminacao",
+    "descricao": "Presépio impresso em 3D com vela de LED, pra deixar o Natal da sua casa ainda mais especial.",
+    "imagem": "./assets/img/produtos/presepio-led.jpg",
+    "destaque": true,
+    "disponivel": true,
+    "somente_encomenda": false,
+    "estoque": 1
+  },
+  {
+    "id": 13,
+    "nome": "Dinossauros de Esqueleto Articulados",
+    "preco": "R$ 29,99",
+    "categoria": "colecionaveis",
+    "descricao": "Dinossauros de esqueleto articulados impressos em 3D, direto da era jurássica pra sua prateleira.",
+    "imagem": "./assets/img/produtos/dinossauros-esqueleto.jpg",
+    "destaque": true,
+    "disponivel": true,
+    "somente_encomenda": false,
+    "estoque": 1
+  },
+  {
+    "id": 12,
+    "nome": "Picolé Porta-Treco",
+    "preco": "R$ 64,99",
+    "categoria": "utilidades",
+    "descricao": "Não é de comer, mas dá vontade! Picolé impresso em 3D que abre e vira porta-treco pra guardar suas coisinhas.",
+    "imagem": "./assets/img/produtos/picole-porta-treco.jpg",
+    "destaque": true,
+    "disponivel": true,
+    "somente_encomenda": false,
+    "estoque": 1
+  },
+  {
     "id": 10,
     "nome": "Luffy (One Piece) Textura Crochê",
     "preco": "R$ 199,99",
@@ -18,7 +54,7 @@
     "categoria": "personalizados",
     "descricao": "Encostou, abriu! Chaveiro com NFC: aproxime o celular e abra sua rede social na hora. Na opção padrão (R$ 14,99) a tag vai só com o símbolo da rede: Instagram rosa, WhatsApp verdinha, Discord roxinha e outras. Na personalizada (R$ 24,99), você coloca a sua arte e o seu @ nas costas, do jeito que quiser.",
     "imagem": "./assets/img/produtos/tags-redes-sociais.jpg",
-    "destaque": true,
+    "destaque": false,
     "disponivel": true,
     "somente_encomenda": true,
     "estoque": 1,
@@ -44,7 +80,7 @@
     "categoria": "colecionaveis",
     "descricao": "Tartaruga verdinha impressa em 3D com patinhas e cabecinha articuladas. Fofura que mexe de verdade!",
     "imagem": "./assets/img/produtos/tartaruga.jpg",
-    "destaque": true,
+    "destaque": false,
     "disponivel": true,
     "somente_encomenda": false,
     "estoque": 1
@@ -56,7 +92,7 @@
     "categoria": "colecionaveis",
     "descricao": "Satoru Gojo impresso em 3D com a venda nos olhos, cabelo espetado e pose icônica. O feiticeiro mais forte direto pra sua prateleira!",
     "imagem": "./assets/img/produtos/gojo.jpg",
-    "destaque": true,
+    "destaque": false,
     "disponivel": true,
     "somente_encomenda": false,
     "estoque": 1
@@ -128,6 +164,18 @@
     "categoria": "iluminacao",
     "descricao": "Luminária natalina 3D que abre para colocar vela de LED (inclusa). Sem fogo, sem sujeira e 100% segura para encantar sua decoração.",
     "imagem": "./assets/img/produtos/item13.jpg",
+    "destaque": false,
+    "disponivel": true,
+    "somente_encomenda": false,
+    "estoque": 1
+  },
+  {
+    "id": 11,
+    "nome": "Porta-Saquinho Higiênico Pet",
+    "preco": "R$ 19,99",
+    "categoria": "utilidades",
+    "descricao": "Passeio com o pet sem perrengue! Porta-saquinho higiênico impresso em 3D pra prender na coleira, na guia ou na mochila e ter sempre um saquinho à mão.",
+    "imagem": "./assets/img/produtos/porta-saquinho-pet.jpg",
     "destaque": false,
     "disponivel": true,
     "somente_encomenda": false,
