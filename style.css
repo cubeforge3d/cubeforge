@@ -9163,3 +9163,6 @@ body.online-checkout-disabled .product-actions-group {
 @media (max-width: 640px) {
   #product-modal .modal-image-area { height: 52svh; }
 }
+
+/* Altura estavel nas demais janelas (carrinho e afins) */
+.modal-overlay { height: 100svh; }
