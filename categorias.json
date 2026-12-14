@@ -11,7 +11,7 @@
     "nome": "Decoração",
     "icone": "🌿",
     "ordem": 2,
-    "ativo": true
+    "ativo": false
   },
   {
     "id": "setup",
@@ -53,20 +53,20 @@
     "nome": "Casa & Utilidades",
     "icone": "🛠️",
     "ordem": 8,
-    "ativo": true
+    "ativo": false
   },
   {
     "id": "cosplay",
     "nome": "Cosplay & Acessórios",
     "icone": "🎭",
     "ordem": 9,
-    "ativo": true
+    "ativo": false
   },
   {
     "id": "miniaturas",
     "nome": "Miniaturas & RPG",
     "icone": "🎲",
     "ordem": 10,
-    "ativo": true
+    "ativo": false
   }
 ]
