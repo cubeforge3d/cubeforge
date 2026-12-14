@@ -5783,7 +5783,7 @@ window.addEventListener("DOMContentLoaded", () => {
   let tries = 0;
   const timer = setInterval(() => {
     tries++;
-    const ready = Array.isArray(window.catalogData) && window.catalogData.some(p => String(p.id) === String(pid));
+    const ready = typeof ALL_PRODUCTS !== "undefined" && Array.isArray(ALL_PRODUCTS) && ALL_PRODUCTS.some(p => String(p.id) === String(pid));
     if (ready && typeof window.openProductModal === "function") {
       clearInterval(timer);
       window.openProductModal(isNaN(Number(pid)) ? pid : Number(pid));
