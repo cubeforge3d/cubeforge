@@ -5775,3 +5775,18 @@ function initInteractiveMotion() {
     }
   }, { passive: true });
 }
+
+// Link direto para um produto: ?produto=<id> abre os detalhes dele
+window.addEventListener("DOMContentLoaded", () => {
+  const pid = new URLSearchParams(window.location.search).get("produto");
+  if (!pid) return;
+  let tries = 0;
+  const timer = setInterval(() => {
+    tries++;
+    const ready = Array.isArray(window.catalogData) && window.catalogData.some(p => String(p.id) === String(pid));
+    if (ready && typeof window.openProductModal === "function") {
+      clearInterval(timer);
+      window.openProductModal(isNaN(Number(pid)) ? pid : Number(pid));
+    } else if (tries > 40) clearInterval(timer);
+  }, 250);
+});
