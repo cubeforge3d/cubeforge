@@ -13,26 +13,26 @@
   },
   {
     "id": 9,
-    "nome": "Tag NFC Chaveiro",
+    "nome": "Tags NFC de Redes Sociais",
     "preco": "R$ 14,99",
     "categoria": "personalizados",
-    "descricao": "Encostou, abriu! Chaveiro com NFC: aproxime o celular e abra o Instagram na hora. Escolha a padrão, menorzinha só com o símbolo do Instagram, ou a personalizada com a sua arte e o seu @.",
-    "imagem": "./assets/img/produtos/tag-nfc-padrao.jpg",
+    "descricao": "Encostou, abriu! Chaveiro com NFC: aproxime o celular e abra sua rede social na hora. Tem Instagram rosa, WhatsApp verdinha, Discord roxinha e outras redes. A padrão vai só com o símbolo da rede; a personalizada leva a sua arte e o seu @.",
+    "imagem": "./assets/img/produtos/tags-redes-sociais.jpg",
     "destaque": true,
     "disponivel": true,
     "somente_encomenda": true,
     "estoque": 1,
     "cores": [
       {
-        "nome": "Padrão (símbolo do Instagram)",
+        "nome": "Padrão (símbolo da rede social)",
         "hex": "#ec4899",
-        "imagem": "./assets/img/produtos/tag-nfc-padrao.jpg",
+        "imagem": "./assets/img/produtos/tags-redes-sociais.jpg",
         "preco": "R$ 14,99"
       },
       {
         "nome": "Personalizada (sua arte e @)",
         "hex": "#111111",
-        "imagem": "./assets/img/produtos/tag-nfc-personalizada.jpg",
+        "imagem": "./assets/img/produtos/tags-redes-sociais.jpg",
         "preco": "R$ 24,99"
       }
     ]
