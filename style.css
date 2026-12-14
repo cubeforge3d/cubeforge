@@ -9117,3 +9117,19 @@ body.online-checkout-disabled .product-actions-group {
   border-radius: 4px;
   letter-spacing: 0.03em;
 }
+
+/* Modal do produto: foto inteira, sem corte (2026-12-14) */
+.modal-image-area {
+  aspect-ratio: 4 / 3;
+  max-height: min(54vh, 480px);
+}
+.modal-image-area img {
+  object-fit: contain;
+  object-position: center;
+}
+@media (max-width: 640px) {
+  .modal-image-area {
+    aspect-ratio: 1 / 1;
+    max-height: 46vh;
+  }
+}
