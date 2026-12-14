@@ -13,15 +13,29 @@
   },
   {
     "id": 9,
-    "nome": "Tag NFC Personalizada",
-    "preco": "R$ 24,99",
+    "nome": "Tag NFC Chaveiro",
+    "preco": "R$ 14,99",
     "categoria": "personalizados",
-    "descricao": "Chaveiro com NFC personalizado com a sua arte e o seu @. É só encostar o celular que abre direto o seu Instagram!",
-    "imagem": "./assets/img/produtos/tag-nfc-personalizada.jpg",
+    "descricao": "Encostou, abriu! Chaveiro com NFC: aproxime o celular e abra o Instagram na hora. Escolha a padrão, menorzinha só com o símbolo do Instagram, ou a personalizada com a sua arte e o seu @.",
+    "imagem": "./assets/img/produtos/tag-nfc-padrao.jpg",
     "destaque": true,
     "disponivel": true,
     "somente_encomenda": true,
-    "estoque": 1
+    "estoque": 1,
+    "cores": [
+      {
+        "nome": "Padrão (símbolo do Instagram)",
+        "hex": "#ec4899",
+        "imagem": "./assets/img/produtos/tag-nfc-padrao.jpg",
+        "preco": "R$ 14,99"
+      },
+      {
+        "nome": "Personalizada (sua arte e @)",
+        "hex": "#111111",
+        "imagem": "./assets/img/produtos/tag-nfc-personalizada.jpg",
+        "preco": "R$ 24,99"
+      }
+    ]
   },
   {
     "id": 8,
