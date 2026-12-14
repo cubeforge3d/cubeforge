@@ -170,6 +170,30 @@
     "estoque": 1
   },
   {
+    "id": 15,
+    "nome": "Copo Personalizado Blush Style / Dark Energy",
+    "preco": "R$ 69,99",
+    "categoria": "personalizados",
+    "descricao": "Dois modelos, duas personalidades! Blush Style, delicadeza em rosa suave, ou Dark Energy, atitude em preto. Já inclui tampa, mosquetão e chaveiro abridor de lata.",
+    "imagem": "./assets/img/produtos/copo-blush-dark.jpg",
+    "cores": [
+      {
+        "nome": "Blush Style",
+        "hex": "#f9a8d4",
+        "imagem": "./assets/img/produtos/copo-blush-dark.jpg"
+      },
+      {
+        "nome": "Dark Energy",
+        "hex": "#111111",
+        "imagem": "./assets/img/produtos/copo-blush-dark.jpg"
+      }
+    ],
+    "destaque": false,
+    "disponivel": true,
+    "somente_encomenda": true,
+    "estoque": 0
+  },
+  {
     "id": 11,
     "nome": "Porta-Saquinho Higiênico Pet",
     "preco": "R$ 19,99",
