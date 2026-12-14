@@ -82,5 +82,53 @@
     "disponivel": true,
     "somente_encomenda": false,
     "estoque": 1
+  },
+  {
+    "id": 7,
+    "nome": "Action Figure Gojo (Jujutsu Kaisen)",
+    "preco": "R$ 50,00",
+    "categoria": "colecionaveis",
+    "descricao": "Satoru Gojo impresso em 3D com a venda nos olhos, cabelo espetado e pose icônica. O feiticeiro mais forte direto pra sua prateleira!",
+    "imagem": "./assets/img/produtos/gojo.jpg",
+    "destaque": true,
+    "disponivel": true,
+    "somente_encomenda": false,
+    "estoque": 1
+  },
+  {
+    "id": 8,
+    "nome": "Tartaruga Articulada",
+    "preco": "R$ 25,00",
+    "categoria": "colecionaveis",
+    "descricao": "Tartaruga verdinha impressa em 3D com patinhas e cabecinha articuladas. Fofura que mexe de verdade!",
+    "imagem": "./assets/img/produtos/tartaruga.jpg",
+    "destaque": true,
+    "disponivel": true,
+    "somente_encomenda": false,
+    "estoque": 1
+  },
+  {
+    "id": 9,
+    "nome": "Tag NFC Personalizada",
+    "preco": "R$ 25,00",
+    "categoria": "geek",
+    "descricao": "Chaveiro com NFC personalizado com a sua arte e o seu @. É só encostar o celular que abre direto o seu Instagram!",
+    "imagem": "./assets/img/produtos/tag-nfc-personalizada.jpg",
+    "destaque": true,
+    "disponivel": true,
+    "somente_encomenda": true,
+    "estoque": 1
+  },
+  {
+    "id": 10,
+    "nome": "Luffy (One Piece) Textura Crochê",
+    "preco": "R$ 200,00",
+    "categoria": "colecionaveis",
+    "descricao": "Luffy impresso em 3D com textura de crochê, chapéu de palha e roupinha vermelha. Gomu Gomu no... Pistol!",
+    "imagem": "./assets/img/produtos/luffy.jpg",
+    "destaque": true,
+    "disponivel": true,
+    "somente_encomenda": false,
+    "estoque": 1
   }
 ]
