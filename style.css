@@ -9148,3 +9148,18 @@ body.online-checkout-disabled .product-actions-group {
   #product-modal .modal-image-area { max-height: 58dvh; }
   #product-modal .modal-close { right: 14px; }
 }
+
+/* Correcao de rolagem: altura estavel, sem redimensionar ao rolar */
+#product-modal.modal-overlay { height: 100svh; overscroll-behavior: contain; }
+#product-modal .modal-content {
+  height: 100svh; max-height: 100svh; overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch; scroll-behavior: auto;
+  transform: none; transition: opacity 0.2s ease;
+}
+#product-modal .modal-image-area {
+  aspect-ratio: auto; height: min(58svh, 640px); max-height: none; flex: none;
+}
+#product-modal .modal-image-area img { object-fit: cover; }
+@media (max-width: 640px) {
+  #product-modal .modal-image-area { height: 52svh; }
+}
