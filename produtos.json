@@ -1,5 +1,29 @@
 [
   {
+    "id": 17,
+    "nome": "Doutor Destino",
+    "preco": "R$ 129,99",
+    "categoria": "colecionaveis",
+    "descricao": "Action figure do Doutor Destino impressa em 3D, com capa, capuz e armadura detalhada. Item de coleção para fãs de super-heróis.",
+    "imagem": "./assets/img/produtos/doutor-destino.jpg",
+    "destaque": true,
+    "disponivel": true,
+    "somente_encomenda": true,
+    "estoque": 1
+  },
+  {
+    "id": 16,
+    "nome": "Porta-Latas Coca-Cola",
+    "preco": "R$ 79,99",
+    "categoria": "utilidades",
+    "descricao": "Porta-latas estilo Coca-Cola impresso em 3D, com tampa, alça, canudo de inox, chaveiros do ursinho polar e abridor de lata em formato de latinha.",
+    "imagem": "./assets/img/produtos/porta-latas-coca.jpg",
+    "destaque": true,
+    "disponivel": true,
+    "somente_encomenda": true,
+    "estoque": 1
+  },
+  {
     "id": 14,
     "nome": "Presépio Iluminado com Vela de LED",
     "preco": "R$ 69,99",
@@ -30,7 +54,7 @@
     "categoria": "utilidades",
     "descricao": "Não é de comer, mas dá vontade! Picolé impresso em 3D que abre e vira porta-treco pra guardar suas coisinhas.",
     "imagem": "./assets/img/produtos/picole-porta-treco.jpg",
-    "destaque": true,
+    "destaque": false,
     "disponivel": true,
     "somente_encomenda": false,
     "estoque": 1
@@ -42,7 +66,7 @@
     "categoria": "colecionaveis",
     "descricao": "Luffy impresso em 3D com textura de crochê, chapéu de palha e roupinha vermelha. Gomu Gomu no... Pistol!",
     "imagem": "./assets/img/produtos/luffy.jpg",
-    "destaque": true,
+    "destaque": false,
     "disponivel": true,
     "somente_encomenda": false,
     "estoque": 1
