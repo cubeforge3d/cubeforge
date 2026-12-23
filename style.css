@@ -9166,3 +9166,93 @@ body.online-checkout-disabled .product-actions-group {
 
 /* Altura estavel nas demais janelas (carrinho e afins) */
 .modal-overlay { height: 100svh; }
+
+/* Produto como página em tela cheia, foto inteira sem corte (2026-12-23) */
+#product-modal.modal-overlay {
+  padding: 0;
+  align-items: stretch;
+  justify-content: stretch;
+  background: #05080f;
+}
+#product-modal .modal-content {
+  width: 100%;
+  max-width: none;
+  height: 100svh;
+  max-height: 100svh;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: #0b1120;
+}
+#product-modal .modal-close {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  z-index: 30;
+}
+#product-modal .modal-image-area {
+  background: #050914;
+}
+#product-modal .modal-image-area img,
+#product-modal .modal-image-area video {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+@media (min-width: 992px) {
+  #product-modal .modal-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(380px, 0.85fr);
+    grid-template-areas: "media details";
+    align-items: start;
+    min-height: 100svh;
+  }
+  #product-modal .modal-image-area {
+    grid-area: media;
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    max-height: 100svh;
+    aspect-ratio: auto;
+    border-bottom: none;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  #product-modal .modal-media-thumbs-bar {
+    grid-area: media;
+    align-self: end;
+    position: sticky;
+    bottom: 0;
+    z-index: 7;
+    background: rgba(5, 9, 20, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  #product-modal .modal-inner-content {
+    grid-area: details;
+    padding: 56px 44px 48px;
+  }
+  #product-modal .modal-title {
+    font-size: 1.7rem;
+  }
+}
+@media (max-width: 991px) {
+  #product-modal .modal-body {
+    display: block;
+  }
+  #product-modal .modal-image-area {
+    width: min(100%, calc(78svh * 3 / 4));
+    height: auto;
+    aspect-ratio: 3 / 4;
+    max-height: 78svh;
+    margin: 0 auto;
+  }
+  #product-modal .modal-inner-content {
+    padding: 24px 20px 44px;
+  }
+}
