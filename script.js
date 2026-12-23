@@ -1,4 +1,3 @@
-
 // Função inteligente para detectar a cor em Hex a partir do nome ou seleção
 function inferColorHex(name = "", hexVal = "") {
   if (hexVal && hexVal !== "auto") {
@@ -2732,6 +2731,11 @@ function setupSmoothScroll() {
 let currentShowroomPage = 0;
 let showroomAutoplayTimer = null;
 let isShowroomHovered = false;
+// Controles da renderização mais recente do showroom. Os eventos são registrados
+// uma única vez, então precisam chamar sempre a versão atual (produtos.json),
+// e não a lista fallback da primeira renderização — senão o carrossel avança
+// para páginas em branco que não existem mais.
+let showroomControls = null;
 
 function stopShowroomAutoplay() {
   if (showroomAutoplayTimer) {
@@ -2866,12 +2870,15 @@ function setupHeroSlider() {
 
   function getTotalPages() {
     const cardsPerView = getCardsPerView();
-    return Math.max(1, Math.ceil(showroomItems.length / cardsPerView));
+    // Conta os cards realmente renderizados na trilha, para nunca paginar
+    // além do que está na tela (página em branco).
+    const renderedCards = track.children.length > 0 ? track.children.length : showroomItems.length;
+    return Math.max(1, Math.ceil(renderedCards / cardsPerView));
   }
 
   function updateShowroom() {
     const totalPages = getTotalPages();
-    if (currentShowroomPage >= totalPages) currentShowroomPage = 0;
+    if (currentShowroomPage >= totalPages) currentShowroomPage = totalPages - 1;
     if (currentShowroomPage < 0) currentShowroomPage = totalPages - 1;
 
     // Se houver apenas 1 página, fixa na posição 0 e desativa as setas
@@ -2945,21 +2952,26 @@ function setupHeroSlider() {
     }
   }
 
+  // Publica os controles desta renderização para os eventos (registrados uma vez)
+  showroomControls = { nextShowroomPage, prevShowroomPage, resetAutoplay, updateShowroom };
+
   // Registra eventos do mouse e controles uma única vez
   if (!track.dataset.eventsBound) {
     track.dataset.eventsBound = "true";
 
     if (nextBtn) {
       nextBtn.addEventListener("click", () => {
-        nextShowroomPage();
-        resetAutoplay();
+        if (!showroomControls) return;
+        showroomControls.nextShowroomPage();
+        showroomControls.resetAutoplay();
       });
     }
 
     if (prevBtn) {
       prevBtn.addEventListener("click", () => {
-        prevShowroomPage();
-        resetAutoplay();
+        if (!showroomControls) return;
+        showroomControls.prevShowroomPage();
+        showroomControls.resetAutoplay();
       });
     }
 
@@ -2972,7 +2984,7 @@ function setupHeroSlider() {
 
       showroomHub.addEventListener("mouseleave", () => {
         isShowroomHovered = false;
-        resetAutoplay();
+        if (showroomControls) showroomControls.resetAutoplay();
       });
 
       // Suporte a foco de navegação por teclado e acessibilidade
@@ -2984,13 +2996,13 @@ function setupHeroSlider() {
       showroomHub.addEventListener("focusout", (e) => {
         if (!showroomHub.contains(e.relatedTarget)) {
           isShowroomHovered = false;
-          resetAutoplay();
+          if (showroomControls) showroomControls.resetAutoplay();
         }
       });
     }
 
     window.addEventListener("resize", () => {
-      updateShowroom();
+      if (showroomControls) showroomControls.updateShowroom();
     });
   }
 
