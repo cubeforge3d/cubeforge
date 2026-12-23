@@ -9256,3 +9256,13 @@ body.online-checkout-disabled .product-actions-group {
     padding: 24px 20px 44px;
   }
 }
+
+
+/* Performance sem mudar o visual (2026-12-23): as auroras já são gradientes
+   radiais difusos, então o blur gigante de 140-150px só custava GPU; e o
+   vidro fosco dos cards fica mais leve com blur menor sobre o fundo animado. */
+.ambient-orb { filter: none; -webkit-filter: none; }
+.product-card, .showroom-product-card {
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+}
