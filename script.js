@@ -106,7 +106,7 @@ function renderCardMediaElement(url, altText, className = "") {
   if (isVideoMedia(safeUrl)) {
     return `<video${clsAttr} src="${safeUrl}" autoplay loop muted playsinline preload="metadata" aria-label="${altText}"></video>`;
   }
-  return `<img${clsAttr} src="${safeUrl}" alt="${altText}" loading="lazy">`;
+  return `<img${clsAttr} src="${safeUrl}" alt="${altText}" loading="lazy" decoding="async">`;
 }
 
 function renderModalMediaElement(url, altText) {
@@ -5755,7 +5755,16 @@ function initInteractiveMotion() {
   `;
 
     // Atualizar iluminação especular e inclinação 3D nos widgets sob o cursor
+  // (limitado a 1 atualização por quadro, para não pesar em telas de alta taxa)
+  let motionRaf = 0;
+  let lastMotionEvent = null;
   document.addEventListener("mousemove", (e) => {
+    lastMotionEvent = e;
+    if (motionRaf) return;
+    motionRaf = requestAnimationFrame(() => {
+      motionRaf = 0;
+      const e = lastMotionEvent;
+      if (!e) return;
     const el = e.target.closest(interactiveElementsSelector);
     if (el) {
       const rect = el.getBoundingClientRect();
@@ -5772,6 +5781,7 @@ function initInteractiveMotion() {
         el.style.setProperty("--tilt-y", `${tiltY}deg`);
       }
     }
+    });
   }, { passive: true });
 
   // Desativar iluminação e zerar inclinação quando o cursor sair do widget/botão
