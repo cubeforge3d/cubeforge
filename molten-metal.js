@@ -223,7 +223,7 @@ void main() {
       lightMode: false,
       speed: 0.35,
       scale: 4.2,
-      detail: isMobile ? 3.8 : 5.3,
+      detail: isMobile ? 3.2 : 4.6,
       glow: 1.9,
       thickness: 1.39,
       swirl: 0.9,
@@ -242,7 +242,7 @@ void main() {
       mouseStrength: 0.83,
       flareOnClick: false,
       paused: false,
-      dpr: isMobile ? 1.0 : 1.25
+      dpr: isMobile ? 0.75 : 1.0
     };
 
     const options = Object.assign({}, defaultOptions, userOptions || {});
@@ -479,6 +479,10 @@ void main() {
 
     const tick = now => {
       state.raf = requestAnimationFrame(tick);
+      // Fundo fluido e lento: 30 quadros/s bastam e cortam metade do trabalho
+      // de GPU em telas de 60Hz+, sem mudar velocidade nem aparência.
+      if (state.lastRender && now - state.lastRender < 33) return;
+      state.lastRender = now;
       if (!state.visible || document.hidden) {
         state.last = now;
         return;
@@ -593,7 +597,7 @@ void main() {
         coreColor: "#f97316",
         speed: 0.35,
         scale: 4.2,
-        detail: window.innerWidth < 768 ? 3.8 : 5.3,
+        detail: window.innerWidth < 768 ? 3.2 : 4.6,
         glow: 1.9,
         thickness: 1.39,
         haze: 0.7,
