@@ -1,5 +1,17 @@
 [
   {
+    "id": 18,
+    "nome": "Placa NFC Avaliação Google",
+    "preco": "R$ 44,99",
+    "categoria": "personalizados",
+    "descricao": "Placa de balcão impressa em 3D com NFC: encostou o celular, abre a página de avaliação da sua loja no Google. Tem pezinho em L pra ficar apoiada na mesa.",
+    "imagem": "./assets/img/produtos/placa-nfc-google.jpg",
+    "destaque": true,
+    "disponivel": true,
+    "somente_encomenda": true,
+    "estoque": 1
+  },
+  {
     "id": 17,
     "nome": "Doutor Destino",
     "preco": "R$ 129,99",
@@ -42,7 +54,7 @@
     "categoria": "colecionaveis",
     "descricao": "Dinossauros de esqueleto articulados impressos em 3D, direto da era jurássica pra sua prateleira.",
     "imagem": "./assets/img/produtos/dinossauros-esqueleto.jpg",
-    "destaque": true,
+    "destaque": false,
     "disponivel": true,
     "somente_encomenda": false,
     "estoque": 1
